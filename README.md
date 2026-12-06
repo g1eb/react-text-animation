@@ -5,7 +5,7 @@ Desgined to provide a simple yet visually pleasing text animation.
 Converted into a react component for your convenience :)
 
 ## Demo
-Click <a href="https://rawgit.com/g1eb/react-text-animation/master/" target="_blank">here</a> for a live demo.
+Click <a href="https://g1eb.github.io/react-text-animation/" target="_blank">here</a> for a live demo.
 
 ## Installation
 
