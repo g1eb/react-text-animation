@@ -1,9 +1,11 @@
-var webpack = require('webpack');
 var path = require('path');
-var UglifyJsPlugin = webpack.optimize.UglifyJsPlugin;
+var TerserPlugin = require('terser-webpack-plugin');
 
 module.exports = {
 
+  mode: 'production',
+
+  // Two builds of the same entry: a readable one and a minified one.
   entry: {
     'text-animation': './src/index.js',
     'text-animation.min': './src/index.js',
@@ -24,19 +26,25 @@ module.exports = {
     chunkFilename: '[id].chunk.js',
     path: path.resolve(__dirname, 'dist'),
     publicPath: '/',
-    libraryTarget: 'umd',
-    library: 'TextAnimation',
+    library: {
+      name: 'TextAnimation',
+      type: 'umd',
+      export: 'default',
+    },
+    globalObject: 'this',
   },
 
-  plugins: [
-    new webpack.optimize.UglifyJsPlugin({
-      include: /\.min\.js$/,
-      minimize: true,
-      compress: {
-        warnings: false,
-      },
-    })
-  ],
+  devtool: 'source-map',
+
+  optimization: {
+    minimize: true,
+    minimizer: [
+      new TerserPlugin({
+        include: /\.min\.js$/,
+        extractComments: false,
+      }),
+    ],
+  },
 
   module: {
     rules: [
@@ -45,10 +53,26 @@ module.exports = {
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
+          options: {
+            presets: ['@babel/preset-env', '@babel/preset-react'],
+          },
         },
       }, {
         test: /\.css$/,
-        loader: 'style-loader!css-loader?modules&importLoaders=1&localIdentName=[name]__[local]___[hash:base64:5]',
+        use: [
+          'style-loader',
+          {
+            loader: 'css-loader',
+            options: {
+              importLoaders: 1,
+              modules: {
+                namedExport: false,
+                exportLocalsConvention: 'as-is',
+                localIdentName: '[name]__[local]___[hash:base64:5]',
+              },
+            },
+          },
+        ],
       },
     ],
   },
