@@ -1,5 +1,7 @@
 # React component for a floating text animation
 
+[![React component for a floating text animation: screenshot of the live demo](social-preview.png)](https://g1eb.github.io/react-text-animation/)
+
 Desgined to provide a simple yet visually pleasing text animation.
 
 Converted into a react component for your convenience :)
