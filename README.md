@@ -26,14 +26,20 @@ import TextAnimation from 'react-text-animation'
 3) Render `TextAnimation` component
 
 ```html
-<TextAnimation text={'hello'} />
+<TextAnimation />
+```
+
+Characters picked at random from `text` float up the screen, a few at a time. To use your own set of characters:
+
+```html
+<TextAnimation text={'01'} />
 ```
 
 ### Properties
 
 |Property        | Usage           | Default  | Required |
 |:------------- |:-------------|:-----:|:-----:|
-| text | Text that is to be animated on the screen | 'a-z' | no |
+| text | Characters to pick from at random and float up the screen | 'a-z0-9' | no |
 
 ## Dependencies
 
